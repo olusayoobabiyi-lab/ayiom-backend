@@ -12,6 +12,7 @@ import Sermon from "../models/Sermon.js";
 import GalleryAlbum from "../models/GalleryAlbum.js";
 import Homepage from "../models/Homepage.js";
 import About from "../models/About.js";
+import BibleVersion from "../models/BibleVersion.js";
 
 // Import R2 client helper
 import { uploadToR2 } from "../config/r2.js";
@@ -323,6 +324,7 @@ async function run() {
           r2Urls["about-us.jpeg"] ||
           "https://images.unsplash.com/photo-1544027993-37dbfe43562a?q=80&w=600",
         date: "June 2026",
+        year: 2026,
         images: [
           r2Urls["about-us.jpeg"] ||
             "https://images.unsplash.com/photo-1544027993-37dbfe43562a?q=80&w=800",
@@ -339,6 +341,7 @@ async function run() {
           r2Urls["children.png"] ||
           "https://images.unsplash.com/photo-1509099836639-18ba1795216d?q=80&w=600",
         date: "August 2025",
+        year: 2025,
         images: [
           r2Urls["children.png"] ||
             "https://images.unsplash.com/photo-1509099836639-18ba1795216d?q=80&w=800",
@@ -355,6 +358,7 @@ async function run() {
           r2Urls["slide-outreach.png"] ||
           "https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?q=80&w=600",
         date: "May 2025",
+        year: 2025,
         images: [
           r2Urls["slide-outreach.png"] ||
             "https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?q=80&w=800",
@@ -372,6 +376,41 @@ async function run() {
       await newAlbum.save();
     }
     console.log(`${albumsToSeed.length} Gallery Albums seeded successfully!`);
+
+    // 8. Seed Default Bible Versions
+    console.log("\n--- Seeding Bible Versions ---");
+    const bibleVersionsToSeed = [
+      {
+        translationId: "eng_kjv",
+        shortName: "KJV",
+        name: "King James Version",
+        language: "English",
+        isActive: true,
+        isDefault: true,
+        sortOrder: 1,
+      },
+      {
+        translationId: "BSB",
+        shortName: "BSB",
+        name: "Berean Standard Bible",
+        language: "English",
+        isActive: true,
+        isDefault: false,
+        sortOrder: 2,
+      },
+      {
+        translationId: "ENGWEBP",
+        shortName: "WEB",
+        name: "World English Bible",
+        language: "English",
+        isActive: true,
+        isDefault: false,
+        sortOrder: 3,
+      },
+    ];
+    await BibleVersion.deleteMany({});
+    await BibleVersion.insertMany(bibleVersionsToSeed);
+    console.log(`${bibleVersionsToSeed.length} Bible Versions seeded successfully!`);
 
     console.log("\n--- Seeding finished successfully! ---");
     await mongoose.disconnect();

@@ -1,5 +1,26 @@
 import mongoose from "mongoose";
 
+const GalleryVideoSchema = new mongoose.Schema(
+  {
+    url: {
+      type: String,
+      required: true,
+      trim: true,
+    },
+    title: {
+      type: String,
+      default: "",
+      trim: true,
+    },
+    thumbnail: {
+      type: String,
+      default: "",
+      trim: true,
+    },
+  },
+  { _id: true }
+);
+
 const GalleryAlbumSchema = new mongoose.Schema(
   {
     title: {
@@ -19,8 +40,16 @@ const GalleryAlbumSchema = new mongoose.Schema(
       type: String,
       required: true,
     },
+    year: {
+      type: Number,
+      index: true,
+    },
     images: {
       type: [String],
+      default: [],
+    },
+    videos: {
+      type: [GalleryVideoSchema],
       default: [],
     },
   },

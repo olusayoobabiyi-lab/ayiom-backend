@@ -23,6 +23,7 @@ import registrationRoutes from "./routes/registrationRoutes.js";
 import contactRoutes from "./routes/contactRoutes.js";
 import settingsRoutes from "./routes/settingsRoutes.js";
 import activityLogRoutes from "./routes/activityLogRoutes.js";
+import bibleRoutes from "./routes/bibleRoutes.js";
 
 const allowedOrigins = env.CLIENT_URLS.split(",").map((origin) => origin.trim());
 
@@ -85,6 +86,7 @@ app.use("/registrations", registrationRoutes);
 app.use("/contact", contactRoutes);
 app.use("/settings", settingsRoutes);
 app.use("/activity-logs", activityLogRoutes);
+app.use("/bible", bibleRoutes);
 
 // 404 for unmatched routes — must come after all routers
 app.use(notFound);

@@ -3,11 +3,19 @@ import asyncHandler from "../middleware/asyncHandler.js";
 import * as galleryController from "../controllers/galleryController.js";
 import { authenticate } from "../middleware/auth.js";
 import { requireRole } from "../middleware/role.js";
+import { uploadMedia } from "../middleware/upload.js";
 
 const router = Router();
 
 router.get("/albums", asyncHandler(galleryController.listAlbums));
 router.get("/albums/:id", asyncHandler(galleryController.getAlbumById));
+router.post(
+  "/upload-media",
+  authenticate,
+  requireRole("admin", "system_admin"),
+  uploadMedia.single("media"),
+  asyncHandler(galleryController.uploadGalleryMedia)
+);
 router.post(
   "/albums",
   authenticate,
@@ -37,6 +45,18 @@ router.delete(
   authenticate,
   requireRole("admin", "system_admin"),
   asyncHandler(galleryController.removeImage)
+);
+router.post(
+  "/albums/:id/videos",
+  authenticate,
+  requireRole("admin", "system_admin"),
+  asyncHandler(galleryController.addVideo)
+);
+router.delete(
+  "/albums/:id/videos/:videoId",
+  authenticate,
+  requireRole("admin", "system_admin"),
+  asyncHandler(galleryController.removeVideo)
 );
 
 export default router;
