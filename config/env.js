@@ -11,6 +11,7 @@ const requiredKeys = [
   "ADMIN_EMAIL",
   "ADMIN_PASSWORD",
   "CLIENT_URLS",
+  "FILE_UPLOAD_SIZE"
 ];
 
 const missing = requiredKeys.filter((key) => !process.env[key]);
@@ -35,6 +36,7 @@ export const env = Object.freeze({
   EMAIL_USER: process.env.EMAIL_USER,
   EMAIL_PASSWORD: process.env.EMAIL_PASSWORD,
   CLIENT_URLS: process.env.CLIENT_URLS,
+  FILE_UPLOAD_SIZE: process.env.FILE_UPLOAD_SIZE,
   DB_PING_INTERVAL_MS: process.env.DB_PING_INTERVAL_MS
     ? parseInt(process.env.DB_PING_INTERVAL_MS, 10)
     : 300000,
